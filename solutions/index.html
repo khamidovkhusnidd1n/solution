@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solutions B2 Workbook - Interactive Edition</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-dark: #0f172a;
+      --bg-sidebar: #1e293b;
+      --bg-content: #f8fafc;
+      --bg-card: #ffffff;
+      
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #e0e7ff;
+      
+      --accent: #d97706;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      
+      --border-color: #e2e8f0;
+      --sidebar-width: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ====== SIDEBAR ====== */
+    aside {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      border-right: 1px solid rgba(255,255,255,0.05);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar-header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(to right, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-header p {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    .nav-item button {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item button:hover {
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+    }
+
+    .nav-item.active button {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    /* ====== MAIN CONTENT ====== */
+    main {
+      margin-left: var(--sidebar-width);
+      flex-grow: 1;
+      background: var(--bg-content);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #fff;
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-title h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ====== SUB-TABS (Sections) ====== */
+    .section-tabs {
+      display: flex;
+      gap: 6px;
+      background: #fff;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+    }
+
+    .section-tab {
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .section-tab:hover {
+      color: var(--primary);
+    }
+
+    .section-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* ====== WORKSPACE / PANES ====== */
+    .content-pane {
+      flex-grow: 1;
+      padding: 32px;
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ====== CARDS & EXERCISES ====== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 4px 12px rgba(0,0,0,0.01);
+    }
+
+    .ex-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ex-num {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .ex-instruction {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.4;
+      flex-grow: 1;
+      margin-left: 12px;
+    }
+
+    /* ====== FORM CONTROLS ====== */
+    .q-row {
+      margin-bottom: 12px;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #334155;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 8px;
+    }
+
+    input[type="text"] {
+      height: 32px;
+      padding: 0 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #f8fafc;
+      transition: all 0.15s ease;
+      color: var(--text-main);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    select {
+      height: 32px;
+      padding: 0 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #f8fafc;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      background: #f8fafc;
+      transition: all 0.15s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* Validation styles */
+    .ok {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: #15803d !important;
+      font-weight: 600;
+    }
+
+    .bad {
+      border-color: var(--error) !important;
+      background: var(--error-bg) !important;
+      color: #b91c1c !important;
+      font-weight: 600;
+    }
+
+    .tick-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      user-select: none;
+    }
+
+    .tick-indicator {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 5px;
+      background: #f8fafc;
+      font-size: 12px;
+      color: transparent;
+      transition: all 0.15s;
+    }
+
+    .tick-box.selected .tick-indicator {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tick-indicator.ok {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: #15803d !important;
+    }
+
+    .tick-indicator.bad {
+      border-color: var(--error) !important;
+      background: var(--error-bg) !important;
+      color: #b91c1c !important;
+    }
+
+    /* ====== TABLES ====== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+    }
+
+    th {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    /* ====== ACTION BAR ====== */
+    .action-bar {
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      border-top: 1px solid var(--border-color);
+      padding: 16px 32px;
+      display: flex;
+      gap: 12px;
+      z-index: 80;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* ====== OVERLAY RESULTS ====== */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .res-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      animation: zoomIn 0.25s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .res-emoji {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .res-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .res-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 20px;
+    }
+
+    .res-pct {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .res-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .pbar {
+      background: #e2e8f0;
+      border-radius: 100px;
+      height: 8px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .pfill {
+      height: 100%;
+      background: linear-gradient(to right, var(--primary), #818cf8);
+      width: 0%;
+      transition: width 0.6s ease;
+    }
+
+    .res-stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .c-green { color: var(--success); }
+    .c-red { color: var(--error); }
+
+    /* ====== TRANSCRIPTS & INFO BLOCKS ====== */
+    .info-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    .info-title {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    /* ====== RESPONSIVE DESIGN ====== */
+    @media (max-width: 768px) {
+      aside {
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        width: var(--sidebar-width);
+      }
+      aside.show {
+        transform: translateX(0);
+      }
+      main {
+        margin-left: 0;
+      }
+      #btn-toggle-sidebar {
+        display: inline-flex !important;
+      }
+      header {
+        padding: 16px 20px;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+      .section-tabs {
+        padding: 0 20px;
+      }
+      .content-pane {
+        padding: 20px;
+      }
+      .action-bar {
+        padding: 12px 20px;
+      }
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== SIDEBAR ====== -->
+  <aside>
+    <div class="sidebar-header">
+      <h1>Solutions B2</h1>
+      <p>Interactive Workbook</p>
+    </div>
+    <ul class="nav-list" id="unit-nav-list">
+      <!-- Generated Dynamically -->
+    </ul>
+  </aside>
+
+  <!-- ====== MAIN ====== -->
+  <main>
+    <header style="display: flex; align-items: center; justify-content: flex-start; gap: 12px;">
+      <button id="btn-toggle-sidebar" class="btn btn-secondary" style="display: none; padding: 6px 12px; font-size: 16px; border-radius: 6px;">☰ Menu</button>
+      <div class="header-title">
+        <h2 id="current-unit-title">Unit 6 — High Flyers</h2>
+      </div>
+    </header>
+
+    <!-- Section tabs inside active Unit -->
+    <div class="section-tabs" id="unit-tabs-container">
+      <!-- Generated Dynamically -->
+    </div>
+
+    <!-- Active Workspace -->
+    <div class="content-pane" id="pane-workspace">
+      <!-- Generated Dynamically based on current unit/section -->
+    </div>
+
+    <!-- ====== ACTION BAR (STICKY BOTTOM) ====== -->
+    <div class="action-bar">
+      <button class="btn btn-primary" id="btn-check">✔ Check Answers</button>
+      <button class="btn btn-secondary" id="btn-reset">↺ Reset Section</button>
+    </div>
+  </main>
+
+  <!-- ====== OVERLAY RESULTS ====== -->
+  <div class="overlay" id="overlay">
+    <div class="res-card">
+      <div class="res-emoji" id="rEmoji">🎉</div>
+      <div class="res-title" id="rTitle">Great job!</div>
+      <div class="res-sub" id="rSub">Keep up the great work</div>
+      <div class="res-pct" id="rPct">0%</div>
+      <div class="res-lbl" id="rLbl">0 / 0 correct</div>
+      <div class="pbar"><div class="pfill" id="rBar" style="width:0%"></div></div>
+      <div class="res-stats">
+        <div class="rs c-green"><div class="stat-val" id="rC">0</div><div class="stat-lbl">Correct ✓</div></div>
+        <div class="rs class c-red"><div class="stat-val" id="rW">0</div><div class="stat-lbl">Wrong ✗</div></div>
+      </div>
+      <button class="btn btn-secondary" style="width: 100%; justify-content: center;" id="btn-close-res">Close &amp; Review</button>
+    </div>
+  </div>
+
+  <!-- Load the database of exercises and answers -->
+  <script src="questions_data.js"></script>
+
+  <script>
+    let currentUnit = "unit6";
+    let currentSection = "6c";
+
+    // Initialize application navigation
+    function initApp() {
+      // Mobile sidebar toggle handler
+      const sidebar = document.querySelector('aside');
+      const toggleBtn = document.getElementById('btn-toggle-sidebar');
+      
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('show');
+      });
+      
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768 && !sidebar.contains(e.target) && e.target !== toggleBtn) {
+          sidebar.classList.remove('show');
+        }
+      });
+
+      // 1. Render Sidebar Unit Nav items
+      const navList = document.getElementById('unit-nav-list');
+      navList.innerHTML = "";
+      Object.keys(WORKBOOK).forEach(unitId => {
+        const u = WORKBOOK[unitId];
+        const li = document.createElement('li');
+        li.className = `nav-item ${unitId === currentUnit ? 'active' : ''}`;
+        li.innerHTML = `<button>📘 ${u.title}</button>`;
+        li.addEventListener('click', () => {
+          document.querySelectorAll('#unit-nav-list .nav-item').forEach(item => item.classList.remove('active'));
+          li.classList.add('active');
+          if (window.innerWidth <= 768) {
+            sidebar.classList.remove('show');
+          }
+          switchUnit(unitId);
+        });
+        navList.appendChild(li);
+      });
+
+      switchUnit(currentUnit);
+    }
+
+    function switchUnit(unitId) {
+      currentUnit = unitId;
+      document.getElementById('current-unit-title').textContent = WORKBOOK[unitId].title;
+
+      // Render Section Tabs
+      const tabContainer = document.getElementById('unit-tabs-container');
+      tabContainer.innerHTML = "";
+
+      const sections = Object.keys(WORKBOOK[unitId].sections);
+      currentSection = sections[0]; // default to first section
+
+      sections.forEach(secId => {
+        const sec = WORKBOOK[unitId].sections[secId];
+        const btn = document.createElement('button');
+        btn.className = `section-tab ${secId === currentSection ? 'active' : ''}`;
+        btn.textContent = sec.title;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.section-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          switchSection(secId);
+        });
+        tabContainer.appendChild(btn);
+      });
+
+      switchSection(currentSection);
+    }
+
+    function switchSection(secId) {
+      currentSection = secId;
+      renderActiveSection();
+    }
+
+    const ANSWERS = {};
+
+    // Parser helper for templates
+    // Template Syntax:
+    // Text: [[id|correct1/correct2]] or [[id|correct]]
+    // Select: [[id|option1/option2|correct]]
+    // Radio: [[id|radio|a:Choice A/b:Choice B|correctOption]]
+    // Tickbox: [[id|tick|ok/bad]]
+    function parseTemplate(text) {
+      return text.replace(/\[\[([^\]]+)\]\]/g, (match, inner) => {
+        const parts = inner.split('|');
+        const id = parts[0];
+        
+        if (parts[1] === 'tick') {
+          // Checkbox (Tickbox)
+          const expected = parts[2];
+          ANSWERS[id] = expected;
+          return `<div class="tick-box" data-tick="${id}"><span class="tick-indicator">✓</span></div>`;
+        }
+
+        if (parts[1] === 'radio') {
+          // Radios
+          const choices = parts[2].split('/');
+          const correct = parts[3];
+          ANSWERS[id] = correct;
+          let html = '<div style="display:flex; flex-direction:column; gap:6px; margin:8px 0;">';
+          choices.forEach(ch => {
+            const [val, label] = ch.split(':');
+            html += `<label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="radio" name="${id}" value="${val}"> <strong>${val}.</strong> ${label}
+            </label><br>`;
+          });
+          html += '</div>';
+          return html;
+        }
+
+        if (parts.length === 3) {
+          // Dropdown Selector
+          const options = parts[1].split('/');
+          const correct = parts[2];
+          ANSWERS[id] = correct.split('/');
+          let html = `<select data-id="${id}"><option value="">— select —</option>`;
+          options.forEach(opt => {
+            html += `<option value="${opt}">${opt}</option>`;
+          });
+          html += `</select>`;
+          return html;
+        }
+
+        // Text Input
+        const correct = parts[1];
+        ANSWERS[id] = correct.split('/');
+        return `<input type="text" data-id="${id}" style="width: 140px;" placeholder="...">`;
+      });
+    }
+
+    // Dynamic Section Renderer
+    function renderActiveSection() {
+      const pane = document.getElementById('pane-workspace');
+      pane.innerHTML = "";
+
+      const sec = WORKBOOK[currentUnit].sections[currentSection];
+      if (!sec) return;
+
+      sec.exercises.forEach(ex => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        // Header
+        let headerHtml = `
+          <div class="ex-header">
+            <span class="ex-num">${ex.num}</span>
+            <p class="ex-instruction">${ex.instruction}</p>
+          </div>
+        `;
+        card.innerHTML += headerHtml;
+
+        // Info Block (like helper tables, text passages, word banks)
+        if (ex.info) {
+          card.innerHTML += `<div class="info-block">${parseTemplate(ex.info)}</div>`;
+        }
+
+        // Exercises contents
+        if (ex.type === 'cloze' || ex.type === 'sentences') {
+          ex.items.forEach((item, index) => {
+            const qRow = document.createElement('div');
+            qRow.className = 'q-row';
+            qRow.innerHTML = `<span class="q-num">${index + 1}</span> ${parseTemplate(item)}`;
+            card.appendChild(qRow);
+          });
+        } else if (ex.type === 'text') {
+          const div = document.createElement('div');
+          div.style.lineHeight = '1.9';
+          div.style.fontSize = '14.5px';
+          div.innerHTML = parseTemplate(ex.content);
+          card.appendChild(div);
+        } else if (ex.type === 'table') {
+          let tableHtml = '<table>';
+          if (ex.headers) {
+            tableHtml += '<thead><tr>';
+            ex.headers.forEach(h => {
+              tableHtml += `<th>${parseTemplate(h)}</th>`;
+            });
+            tableHtml += '</tr></thead>';
+          }
+          tableHtml += '<tbody>';
+          ex.rows.forEach(row => {
+            tableHtml += '<tr>';
+            row.forEach(cell => {
+              tableHtml += `<td>${parseTemplate(cell)}</td>`;
+            });
+            tableHtml += '</tr>';
+          });
+          tableHtml += '</tbody></table>';
+          card.innerHTML += tableHtml;
+        } else if (ex.type === 'writing') {
+          ex.items.forEach((item, idx) => {
+            const qRow = document.createElement('div');
+            qRow.className = 'q-row';
+            qRow.innerHTML = `<strong>${item}</strong><br><textarea placeholder="Write your ideas here..."></textarea>`;
+            card.appendChild(qRow);
+          });
+        }
+
+        pane.appendChild(card);
+      });
+
+      // Bind dynamic click events for tick-boxes
+      pane.querySelectorAll('.tick-box').forEach(box => {
+        box.addEventListener('click', () => {
+          box.classList.toggle('selected');
+        });
+      });
+    }
+
+    // ---------- Checking Logic ----------
+    const checkBtn = document.getElementById('btn-check');
+    const resetBtn = document.getElementById('btn-reset');
+    const overlay = document.getElementById('overlay');
+    const closeResBtn = document.getElementById('btn-close-res');
+
+    function normalizeText(str) {
+      return str.toLowerCase().trim().replace(/['’]/g, "'").replace(/\s+/g, ' ');
+    }
+
+    checkBtn.addEventListener('click', () => {
+      const activePane = document.getElementById('pane-workspace');
+      let correctCount = 0;
+      let totalCount = 0;
+
+      // 1. Text Inputs and Selects
+      const inputs = activePane.querySelectorAll('input[type="text"], select');
+      inputs.forEach(el => {
+        const id = el.dataset.id;
+        if (!id || !ANSWERS[id]) return;
+
+        totalCount++;
+        const userVal = normalizeText(el.value);
+        const correctAnswers = ANSWERS[id];
+
+        let isCorrect = false;
+        if (Array.isArray(correctAnswers)) {
+          isCorrect = correctAnswers.map(normalizeText).includes(userVal);
+        } else {
+          isCorrect = normalizeText(String(correctAnswers)) === userVal;
+        }
+
+        el.classList.remove('ok', 'bad');
+        if (isCorrect) {
+          el.classList.add('ok');
+          correctCount++;
+        } else {
+          el.classList.add('bad');
+          el.title = 'Correct: ' + (Array.isArray(correctAnswers) ? correctAnswers[0] : correctAnswers);
+        }
+      });
+
+      // 2. Radio Buttons
+      const radioGroups = {};
+      activePane.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radioGroups[radio.name] = true;
+      });
+
+      Object.keys(radioGroups).forEach(groupName => {
+        if (!ANSWERS[groupName]) return;
+        totalCount++;
+
+        const selectedRadio = activePane.querySelector(`input[name="${groupName}"]:checked`);
+        const userVal = selectedRadio ? selectedRadio.value : '';
+        const correctVal = ANSWERS[groupName];
+
+        const isCorrect = userVal === correctVal;
+        
+        activePane.querySelectorAll(`input[name="${groupName}"]`).forEach(radio => {
+          const label = radio.closest('label');
+          if (label) {
+            label.style.color = '';
+            label.style.fontWeight = '';
+          }
+        });
+
+        if (selectedRadio) {
+          const label = selectedRadio.closest('label');
+          if (label) {
+            label.style.color = isCorrect ? 'var(--success)' : 'var(--error)';
+            label.style.fontWeight = '700';
+          }
+        }
+
+        if (isCorrect) {
+          correctCount++;
+        }
+      });
+
+      // 3. Tickboxes
+      const tickBoxes = activePane.querySelectorAll('.tick-box');
+      tickBoxes.forEach(box => {
+        const id = box.dataset.tick;
+        if (!id || !ANSWERS[id]) return;
+
+        totalCount++;
+        const isSelected = box.classList.contains('selected');
+        const expected = ANSWERS[id]; // 'ok' or 'bad'
+        const isCorrect = (isSelected && expected === 'ok') || (!isSelected && expected === 'bad');
+
+        const indicator = box.querySelector('.tick-indicator');
+        if (indicator) {
+          indicator.className = 'tick-indicator ' + (isCorrect ? 'ok' : 'bad');
+          indicator.textContent = isSelected ? '✓' : '';
+        }
+
+        if (isCorrect) {
+          correctCount++;
+        }
+      });
+
+      // Show Results
+      const pct = totalCount ? Math.round((correctCount / totalCount) * 100) : 0;
+      const emoji = pct >= 90 ? '🏆' : pct >= 75 ? '🎉' : pct >= 50 ? '👍' : '📚';
+      const title = pct >= 90 ? 'Excellent!' : pct >= 75 ? 'Great job!' : pct >= 50 ? 'Good effort!' : 'Keep practising!';
+      
+      document.getElementById('rEmoji').textContent = emoji;
+      document.getElementById('rTitle').textContent = title;
+      document.getElementById('rPct').textContent = pct + '%';
+      document.getElementById('rLbl').textContent = `${correctCount} / ${totalCount} correct`;
+      document.getElementById('rC').textContent = correctCount;
+      document.getElementById('rW').textContent = totalCount - correctCount;
+
+      overlay.classList.add('show');
+      const bar = document.getElementById('rBar');
+      bar.style.width = '0%';
+      setTimeout(() => {
+        bar.style.width = pct + '%';
+      }, 100);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      const activePane = document.getElementById('pane-workspace');
+      
+      activePane.querySelectorAll('input[type="text"], select').forEach(el => {
+        el.value = '';
+        el.classList.remove('ok', 'bad');
+        el.title = '';
+      });
+
+      activePane.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.checked = false;
+        const label = radio.closest('label');
+        if (label) {
+          label.style.color = '';
+          label.style.fontWeight = '';
+        }
+      });
+
+      activePane.querySelectorAll('.tick-box').forEach(box => {
+        box.classList.remove('selected');
+        const indicator = box.querySelector('.tick-indicator');
+        if (indicator) {
+          indicator.className = 'tick-indicator';
+          indicator.textContent = '✓';
+        }
+      });
+
+      activePane.querySelectorAll('textarea').forEach(tx => {
+        tx.value = '';
+      });
+    });
+
+    closeResBtn.addEventListener('click', () => overlay.classList.remove('show'));
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('show');
+    });
+
+    // Run Initialization when scripts load
+    window.addEventListener('load', initApp);
+  </script>
+</body>
+</html>
